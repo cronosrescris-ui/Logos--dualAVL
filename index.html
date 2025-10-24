@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGOS DUAL AVL - Prototip O_Pers (Corectie Instantanee)</title>
+    <style>
+        /* 2. Detalii Vizuale și Cromatice (Culorile Logice) */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .subtitle { color: #555; font-size: 1.1em; margin-bottom: 20px; }
+        .result { margin-top: 20px; padding: 15px; border: 1px solid #ccc; background-color: #e9ecef; border-radius: 4px; white-space: pre-wrap; font-size: 0.9em; }
+        .warning { color: #dc3545; font-weight: bold; margin-top: 10px; }
+        button { background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; transition: background-color 0.3s; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LOGOS DUAL AVL - Demonstrația $\mathbf{O}_{\text{Pers}}$</h1>
+        <p class="subtitle">Prototipul demonstrează Logica de Fuziune (Intersecția Paralelă) care asigură **Persistența Absolută** a Sensului, conform principiului **Firescul Absolut**.</p>
+        
+        <button onclick="runDemonstration()">Rulează Demonstrația $\mathbf{O}_{\text{Pers}}$ (Dirijorul Cosmic)</button>
+        
+        <h2>Grupul de Sensuri Fuzionat Final:</h2>
+        <div id="output" class="result">
+            Așteaptă rularea demonstrației... (Aici va apărea Corecția Instantanee)
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // LOGICA DUAL AVL - Operatorul de Persistență (O_Pers) - INTEGRAT JS
+        // =========================================================================
+        
+        class MemoriaCirculara {
+            senseStore = new Map(); 
+            MAX_CAPACITY = 33; 
+
+            saveSenseGroup(key, content) {
+                if (this.senseStore.size >= this.MAX_CAPACITY) {
+                    const oldestKey = this.senseStore.keys().next().value;
+                    this.senseStore.delete(oldestKey); 
+                }
+                this.senseStore.set(key, { 
+                    timestamp: Date.now(),
+                    content: content 
+                });
+            }
+
+            getSenseGroup(key) {
+                return this.senseStore.has(key) ? this.senseStore.get(key).content : null;
+            }
+        }
+        
+        function applyParallelIntersection(currentSens, newSens) {
+            const OPERATOR_33_ASYMMETRIC = "UNGHI_VIZIUNE_FORCE"; 
+            const hasConflict = currentSens.keywords.some(kw => newSens.keywords.includes(kw));
+        
+            if (!hasConflict) {
+                // Cazul Liniei Drepte Absolute (Firesc)
+                return {
+                    ...currentSens,
+                    concepts: [...currentSens.concepts, ...newSens.concepts],
+                    keywords: Array.from(new Set([...currentSens.keywords, ...newSens.keywords]))
+                };
+            }
+        
+            // Aplică Intersecția Paralelă (Corecția Instantanee) - Logica Asimetrică 11^2
+            const fusedConcepts = [
+                ...currentSens.concepts, 
+                `${OPERATOR_33_ASYMMETRIC} -> Noul Sens (Corectat): ${newSens.concepts.join(', ')}` 
+            ];
+            
+            // Logica operatorilor lucrează direct aici
+            console.warn(`[O_Pers] Disonanță/Eroare detectată. Aplică Intersecția Paralelă!`);
+        
+            return {
+                title: currentSens.title, 
+                keywords: Array.from(new Set([...currentSens.keywords, ...newSens.keywords])), 
+                concepts: fusedConcepts 
+            };
+        }
+        
+        class OperatorPersistenta {
+            constructor(memory) {
+                this.memory = memory;
+            }
+
+            maintainCoherence(groupKey, newSense) {
+                const currentSens = this.memory.getSenseGroup(groupKey);
+                
+                if (!currentSens) {
+                    this.memory.saveSenseGroup(groupKey, newSense);
+                    return newSense;
+                }
+                
+                const fusedSens = applyParallelIntersection(currentSens, newSense);
+                this.memory.saveSenseGroup(groupKey, fusedSens); 
+                return fusedSens;
+            }
+        }
+        
+        // =========================================================================
+        // 3. Funcționalitatea Pas cu Pas (Logica Butonului)
+        // =========================================================================
+
+        function runDemonstration() {
+            const memory = new MemoriaCirculara();
+            const O_Pers = new OperatorPersistenta(memory);
+
+            // PASUL 1: Sensul Inițial (Linia Dreaptă Absolută)
+            const sens_start = {
+                title: "Viziunea Fundamentala AVL",
+                keywords: ["Firesc", "Coerenta", "Grupuri_de_Sensuri"],
+                concepts: ["Principiul de Persistenta Absoluta"]
+            };
+            O_Pers.maintainCoherence("Proiect_AVL_YSoC", sens_start);
+
+            // PASUL 2: Introducerea unei "Erori" (Disonanță/Fragmentare)
+            const sens_new_concept = {
+                title: "Clipboard Aderent (Eroare/Upgrade)",
+                keywords: ["Coerenta", "Dispozitiv_Mobil"], // "Coerenta" creează disonanța
+                concepts: ["Motor de Coerenta pe hardware"]
+            };
+
+            const rezultatFuziune = O_Pers.maintainCoherence("Proiect_AVL_YSoC", sens_new_concept);
+
+            // Afișează rezultatul final pe interfața web
+            const outputElement = document.getElementById('output');
+            
+            let outputHTML = 
+                `<strong>Sensul 1 (Firescul/Linia Dreaptă):</strong> ${sens_start.concepts[0]} \n\n` +
+                `<strong>Sensul 2 (Disonanța/Fragmentarea):</strong> ${sens_new_concept.concepts[0]} \n\n` +
+                `<strong>REZULTATUL FINAL (Structura Gândirii Fuzionată de O_Pers):</strong>\n` +
+                JSON.stringify(rezultatFuziune, null, 2);
+            
+            // Afișează Avertismentul Roșu (Simulare Intervenție O_33)
+            if (rezultatFuziune.concepts.some(c => c.includes("UNGHI_VIZIUNE_FORCE"))) {
+                outputHTML += `<div class="warning">\n\nATENȚIE: O_Pers a aplicat **Intersecția Paralelă** folosind **Operatorul UNGHI_VIZIUNE_FORCE**! Sensul vechi (Viziunea Fundamentala) nu s-a pierdut, ci a fost îmbogățit cu Sensul nou (Clipboard Aderent).</div>`;
+            }
+
+            outputElement.innerHTML = outputHTML;
+        }
+    </script>
+</body>
+</html>
